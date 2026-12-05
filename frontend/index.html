@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aero 新品展示平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-mark">
+        <span class="brand-mark__tick" aria-hidden="true"></span>
+        <span>Aero 新品展示平台</span>
+      </a>
+      <nav class="nav-bar" aria-label="主導覽">
+        <a href="/index.html" class="active">產品展示</a>
+        <a href="/inquiry.html">客戶詢價</a>
+        <a href="/admin.html">後台管理</a>
+      </nav>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-stage">
+      <div class="container hero-stage__grid">
+        <div class="hero-stage__copy">
+          <h1>Aero 新品展示平台</h1>
+          <p class="lead">瀏覽精選硬體與周邊設備規格，依分類與關鍵字即時篩選並建立詢價清單。</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="key key--primary">瀏覽全系列產品</a>
+            <a href="/inquiry.html" class="key key--quiet">前往線上詢價</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Aero 硬體系列精選預覽">
+          <div class="hero-visual__primary">
+            <img src="/assets/images/aero-laptop.webp" alt="Aero 筆記型電腦主機" />
+            <div class="hero-visual__caption">
+              <span>Aero Compute</span>
+              <span>電腦主機</span>
+            </div>
+          </div>
+          <div class="hero-visual__tile">
+            <img src="/assets/images/aero-headphones.webp" alt="Aero 降噪耳機" />
+          </div>
+          <div class="hero-visual__tile">
+            <img src="/assets/images/aero-mouse.webp" alt="Aero 無線滑鼠" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Aero 新品規格與篩選</h2>
+          <p class="section-head__note">所有產品皆直接讀取最新上架資料，可依裝置分類或規格關鍵字快速檢索。</p>
+        </div>
+
+        <div class="cut filter-bar">
+          <div class="filter-row">
+            <label for="category-select">
+              分類
+              <select id="category-select">
+                <option value="全部">全部</option>
+                <option value="輸入裝置">輸入裝置</option>
+                <option value="簡報配件">簡報配件</option>
+                <option value="儲存裝置">儲存裝置</option>
+                <option value="音訊裝置">音訊裝置</option>
+                <option value="電腦主機">電腦主機</option>
+              </select>
+            </label>
+            <label for="keyword-input">
+              關鍵字
+              <input type="text" id="keyword-input" placeholder="輸入產品名稱或規格..." />
+            </label>
+            <button type="button" id="btn-search">篩選</button>
+          </div>
+
+          <div class="category-pills" role="group" aria-label="快速分類切換">
+            <button type="button" class="pill-btn" data-category="全部" aria-pressed="true">全部</button>
+            <button type="button" class="pill-btn" data-category="輸入裝置" aria-pressed="false">輸入裝置</button>
+            <button type="button" class="pill-btn" data-category="簡報配件" aria-pressed="false">簡報配件</button>
+            <button type="button" class="pill-btn" data-category="儲存裝置" aria-pressed="false">儲存裝置</button>
+            <button type="button" class="pill-btn" data-category="音訊裝置" aria-pressed="false">音訊裝置</button>
+            <button type="button" class="pill-btn" data-category="電腦主機" aria-pressed="false">電腦主機</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid">載入中...</div>
+      </div>
+    </section>
+
+    <section class="page-section band-graphite">
+      <div class="container">
+        <div class="section-head">
+          <h2>詢價暫存清單</h2>
+          <a href="/inquiry.html" class="key key--primary" style="justify-self: end;">前往填寫詢價單</a>
+        </div>
+        <div class="draft-panel">
+          <ul id="draft-list" class="draft-list">
+            <li class="muted">尚未加入任何產品</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-mark">
+          <span class="brand-mark__tick" aria-hidden="true"></span>
+          <span>Aero</span>
+        </div>
+        <p class="muted" style="margin-top: 8px;">Aero 企業硬體與周邊設備展示平台</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾導覽">
+        <a href="/index.html">產品展示</a>
+        <a href="/inquiry.html">客戶詢價</a>
+        <a href="/admin.html">後台管理</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const select = document.getElementById("category-select");
+      const pills = document.querySelectorAll(".pill-btn[data-category]");
+      const syncPills = (val) => {
+        pills.forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.category === val ? "true" : "false");
+        });
+      };
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          select.value = btn.dataset.category;
+          syncPills(select.value);
+          select.dispatchEvent(new Event("change"));
+        });
+      });
+      select.addEventListener("change", () => syncPills(select.value));
+    });
+  </script>
+</body>
+</html>

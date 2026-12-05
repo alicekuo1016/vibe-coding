@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>客戶詢價中心 - Aero 產品平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-mark">
+        <span class="brand-mark__tick" aria-hidden="true"></span>
+        <span>Aero 客戶詢價中心</span>
+      </a>
+      <nav class="nav-bar" aria-label="主導覽">
+        <a href="/index.html">回商品首頁</a>
+        <a href="/inquiry.html" class="active">線上詢價單</a>
+        <a href="/admin.html">管理後台</a>
+      </nav>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-banner">
+      <div class="container hero-banner__inner">
+        <div>
+          <h1>Aero 客戶詢價中心</h1>
+          <p class="lead" style="margin-top: 12px;">選擇設備型號與採購數量，即時試算含運預估金額並追蹤報價紀錄。</p>
+        </div>
+        <a href="/index.html" class="key key--quiet">瀏覽產品規格</a>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>產品詢價單與數量試算</h2>
+          <p class="section-head__note">填寫聯絡資料與設備需求，送出後將由業務團隊於系統內回覆報價。</p>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-split">
+          <div class="cut form-panel">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="customer-name">聯絡人姓名</label>
+                <input type="text" id="customer-name" required placeholder="例如：王大明" />
+              </div>
+              <div class="form-group">
+                <label for="company">公司 / 學校單位</label>
+                <input type="text" id="company" required placeholder="例如：暨大資工系" />
+              </div>
+              <div class="form-group form-group--full">
+                <label for="email">聯絡 Email</label>
+                <input type="email" id="email" required placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="product-select">詢價產品</label>
+                <select id="product-select" required></select>
+              </div>
+              <div class="form-group">
+                <label for="quantity">採購數量</label>
+                <input type="number" id="quantity" min="1" value="2" required />
+              </div>
+              <div class="form-group form-group--full">
+                <label for="notes">備註需求</label>
+                <textarea id="notes" rows="3" placeholder="例如：交期需求、開立統編..."></textarea>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="submit" class="key key--primary">送出詢價單</button>
+              <span id="form-message" class="muted" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <aside class="estimate-box" aria-label="金額試算摘要">
+            <div class="estimate-box__title">採購金額試算</div>
+            <div class="estimate-row">
+              <span>產品單價</span>
+              <strong id="unit-price">NT$ 0</strong>
+            </div>
+            <div class="estimate-row">
+              <span>固定物流處理費</span>
+              <strong>NT$ 150</strong>
+            </div>
+            <div class="estimate-total">
+              <span>預估總金額（含運）</span>
+              <span id="estimated-total" class="estimate-total__amount">NT$ 0</span>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section band-paper">
+      <div class="container">
+        <div class="section-head">
+          <h2>詢價單狀態追蹤</h2>
+          <p class="section-head__note">即時檢視已送出的詢價單編號、預估總金額與業務回覆進度。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>單號</th>
+                <th>客戶 / 單位</th>
+                <th>產品</th>
+                <th>數量</th>
+                <th>預估總金額</th>
+                <th>狀態</th>
+                <th>業務回覆</th>
+                <th>建立時間</th>
+              </tr>
+            </thead>
+            <tbody id="inquiry-tbody">
+              <tr><td colspan="8">載入中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-mark">
+          <span class="brand-mark__tick" aria-hidden="true"></span>
+          <span>Aero</span>
+        </div>
+        <p class="muted" style="margin-top: 8px;">Aero 企業硬體與周邊設備展示平台</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾導覽">
+        <a href="/index.html">產品展示</a>
+        <a href="/inquiry.html">客戶詢價</a>
+        <a href="/admin.html">後台管理</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/inquiry.js"></script>
+</body>
+</html>

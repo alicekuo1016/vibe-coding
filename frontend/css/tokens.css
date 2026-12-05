@@ -1,0 +1,97 @@
+/* Hallmark · v2.0.0 · theme: Cobalt · deal: manual · genre: modern-minimal · redesign: full · scope: site */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, generic showcase grid; anchored in Cobalt cut-corner hardware ledger and keycap controls */
+
+:root {
+  /* Paper & Neutrals (hue 250-262) */
+  --color-paper: oklch(98.6% 0.005 250);
+  --color-paper-2: oklch(96.2% 0.008 252);
+  --color-paper-3: oklch(93% 0.011 252);
+
+  /* Ink */
+  --color-ink: oklch(21% 0.028 262);
+  --color-ink-2: oklch(36% 0.022 260);
+  --color-muted: oklch(50% 0.018 258);
+
+  /* Hairlines */
+  --color-rule: oklch(90% 0.009 252);
+  --color-rule-2: oklch(83% 0.012 252);
+
+  /* Graphite dark material */
+  --color-graphite: oklch(21% 0.024 262);
+  --color-graphite-2: oklch(26.5% 0.026 262);
+  --color-graphite-ink: oklch(93% 0.010 250);
+  --color-graphite-muted: oklch(69% 0.022 256);
+
+  /* Cobalt Accent */
+  --color-accent: oklch(52% 0.19 258);
+  --color-accent-2: oklch(76% 0.13 254);
+  --color-accent-wash: oklch(95% 0.028 256);
+  --color-accent-ink: oklch(98.6% 0.005 250);
+  --color-focus: oklch(52% 0.19 258);
+  --color-accent-deep: oklch(43% 0.2 262);
+  --color-accent-edge: oklch(39% 0.16 260);
+
+  /* Semantic Status (tinted to system) */
+  --color-status-on: oklch(44% 0.14 152);
+  --color-status-on-bg: oklch(95% 0.03 152);
+  --color-status-off: oklch(48% 0.18 24);
+  --color-status-off-bg: oklch(95% 0.03 24);
+
+  /* Keycap Surfaces */
+  --color-key-face: oklch(99.4% 0.003 250);
+  --color-key-edge: oklch(80% 0.016 254);
+
+  /* Typography */
+  --font-display: "Familjen Grotesk", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-display: clamp(2.5rem, 4.8vw, 4.75rem);
+  --text-display-s: clamp(2rem, 3.6vw, 3.5rem);
+  --text-section: clamp(1.75rem, 2.8vw, 3rem);
+  --text-title: 1.375rem;
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+
+  --tracking-display: -0.028em;
+  --display-weight: 600;
+
+  /* Spacing Scale */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --section-gap-s: 72px;
+  --section-gap: 96px;
+  --section-gap-l: 120px;
+
+  /* Layout */
+  --container: 1440px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --gap-columns: 32px;
+
+  /* Radii & Cuts */
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --cut: 8px;
+  --cut-l: 16px;
+  --rule-hair: 1px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);
+  --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.22), inset 0 1px 0 oklch(100% 0 0 / 0.9);
+  --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.4), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+  --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+
+  /* Motion */
+  --dur-micro: 140ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
